@@ -27,6 +27,7 @@ The training scripts regenerate `results/` from scratch.
 | Table 5, the three deceptive classes | `ptds/same_source.py` (CPU), `ptds/same_source.py bert` | | `same_source_results.json` |
 | Table 6, input probes | `ptds/ablations_cv.py` ("full") | `ptds/ablations_summary.py` | `ablations_results.json` ("probes") |
 | Table 7, attributions on unseen records (LIME) | `ptds/ablations_cv.py` (repeat 0) | `ptds/ablations_summary.py` | `ablations_results.json` ("lime", "lime_top") |
+| Section 5.2, degenerate MatCha descriptions | | `ptds/description_quality.py` | printed |
 | Section 5.8, errors on unseen records | | `ptds/errors_summary.py` | printed |
 | Table 8, ChartCheck, linear models and BERT | `chartcheck/chartcheck_inputs.py`, `chartcheck/chartcheck_inputs.py bert` | | `chartcheck_results.json` |
 | Table 8, ChartCheck with DePlot tables | `chartcheck/chartcheck_full.py images`, `tables`, `train 3`, `train --deberta 3` | `chartcheck/chartcheck_full_summary.py`, `chartcheck/chartcheck_full_diff.py` | printed |
