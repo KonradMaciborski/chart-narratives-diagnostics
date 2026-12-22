@@ -9,3 +9,4 @@ pillow==13.0.0
 lime==0.2.0.1
 sentencepiece==0.2.3
 protobuf==7.37.0
+huggingface_hub  # installed with transformers; ptds/truncation_analysis.py checked with 2.8.0
