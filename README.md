@@ -1,9 +1,10 @@
 # What Do Classifiers of Manipulative Chart Narratives Learn?
 
 Code, generated chart descriptions and stored predictions for the paper
-"What Do Classifiers of Manipulative Chart Narratives Learn? A Diagnostic Study of Chart-to-Text Derendering".
+"What Do Classifiers of Manipulative Chart Narratives Learn? Investigating Linguistic Shortcuts in Multimodal Classification".
 
-Every number in the paper can be recomputed from `results/` with the summary scripts, without a GPU.
+The PTDS diagnostics below run on the bundled data and stored predictions without a GPU.
+ChartCheck and the earlier LLM experiments require additional files listed under Data.
 The training scripts regenerate `results/` from scratch.
 
 ## Layout
@@ -36,6 +37,42 @@ The training scripts regenerate `results/` from scratch.
 The MatCha descriptions are produced by `ptds/matcha_describe.py`, which needs the chart images; `ptds/two_stream_cv.py`
 downloads them to `data/ptds_images/` from the URLs in `ptds_text.json`.
 All training scripts append one line per fold and resume where they stopped. Each script states its settings in its docstring.
+
+## Additional PTDS diagnostics (CPU)
+
+Run from the repository root with Python 3.11. Each script prints JSON to standard
+output. The commands below regenerate the four bundled summaries. Omit the
+redirection to inspect the numbers without updating files.
+
+```bash
+python ptds/dataset_diagnostics.py > results/dataset_diagnostics.json
+python ptds/probe_transitions.py > results/probe_transitions.json
+python ptds/lime_diagnostics.py > results/lime_diagnostics.json
+python ptds/truncation_analysis.py > results/truncation_analysis.json
+```
+
+The first three scripts use the Python standard library. The truncation audit
+uses `tokenizers==0.23.3` and `huggingface_hub` (both installed with the full
+requirements). For a minimal environment, run
+`python -m pip install tokenizers==0.23.3 huggingface_hub`.
+The audit loads only `tokenizer.json` from `bert-base-uncased` at revision
+`86b5e0934494bd15c9632b12f734a8a67f723594`. It uses the Hugging Face cache
+or downloads the file on first use. To run offline with a local copy, use
+`python ptds/truncation_analysis.py --tokenizer /path/to/tokenizer.json`.
+Record IDs are zero-based positions in `data/ptds_text.json`.
+
+| Script | Inputs and interpretation | Expected result |
+|---|---|---|
+| `dataset_diagnostics.py` | Section 3.2. Groups records by chart URL, counts whitespace-separated words and checks bracketed numeric markers in the statement. Caption comparisons use raw strings. | 300 records, 149 charts, 146 shared by neutral and deceptive statements. Mean lengths 13.6 and 19.3 words, respectively. |
+| `probe_transitions.py` | Section 5.6 and Figure 3. Uses full-model folds in `ablations_folds.jsonl`. Matrix rows are original predictions and columns are predictions after insertion, both in `class_order`. | 596 changes among 1,500 pairs with six cue words. Of these changes, 554 (93.0%) lead to Sensationalism. Six neutral words change 6 predictions. |
+| `lime_diagnostics.py` | Sections 4.6 and 5.7. Reads `lime_heldout.jsonl`. Divides each field's mean share of absolute weight by its mean occurrence count. Reports local surrogate fit separately. | Median R² 0.685 overall and 0.593 for Neutral. The normalized statement weight is about 2.8 times that of either other field. |
+| `truncation_analysis.py` | Sections 5.6, 5.8 and 6.4. Rebuilds the full input with the original MatCha prompt from `matcha_descriptions.json`, including BERT special tokens. Joins visibility to the same full-model folds. | 37 inputs exceed 512 tokens. Six captions exhaust the input. Among 294 visible records the change rates are 40.6% and 0.4%. Of 16 Sensationalism-to-Neutral errors, 15 occur on three records with hidden statements. |
+
+Change rates are unweighted means of the 25 fold rates. Transition counts pool
+five held-out predictions per record. The truncation audit bounds the length
+of every insertion using the longest tokenized word in the two probe lists
+and the maximum insertion length (24 words). It stops if this bound cannot
+establish visibility for a record whose caption leaves room in the input.
 
 ## Data
 

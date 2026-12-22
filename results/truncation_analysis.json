@@ -1,0 +1,75 @@
+{
+  "token_limit": 512,
+  "records": 300,
+  "truncated_full_inputs": 37,
+  "truncated_record_ids": [
+    12,
+    20,
+    39,
+    46,
+    55,
+    57,
+    61,
+    68,
+    73,
+    75,
+    78,
+    83,
+    88,
+    99,
+    103,
+    114,
+    119,
+    142,
+    145,
+    158,
+    162,
+    163,
+    167,
+    172,
+    176,
+    178,
+    188,
+    200,
+    207,
+    210,
+    230,
+    262,
+    274,
+    277,
+    291,
+    293,
+    295
+  ],
+  "caption_exhausts_input_ids": [
+    55,
+    83,
+    99,
+    274,
+    291,
+    295
+  ],
+  "records_retaining_all_inserted_words": 294,
+  "visible_only": {
+    "6 cue words": {
+      "pairs": 1470,
+      "changed": 596,
+      "mean_fold_change_pct": 40.59161911729957
+    },
+    "6 neutral words": {
+      "pairs": 1470,
+      "changed": 6,
+      "mean_fold_change_pct": 0.4052216150576806
+    }
+  },
+  "sensationalism_as_neutral": {
+    "total": 16,
+    "caption_exhausts_input": 15,
+    "by_record": {
+      "55": 5,
+      "61": 1,
+      "83": 5,
+      "99": 5
+    }
+  }
+}

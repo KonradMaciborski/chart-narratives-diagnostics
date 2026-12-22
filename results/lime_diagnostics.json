@@ -1,0 +1,53 @@
+{
+  "overall": {
+    "records": 300,
+    "median_r2": 0.6851284504163542,
+    "r2_below_0.5": 60
+  },
+  "by_class": {
+    "Oversimplification": {
+      "records": 50,
+      "median_r2": 0.7351018255306065,
+      "r2_below_0.5": 5
+    },
+    "Sensationalism": {
+      "records": 50,
+      "median_r2": 0.697670290934102,
+      "r2_below_0.5": 1
+    },
+    "Inference": {
+      "records": 50,
+      "median_r2": 0.7634462855068724,
+      "r2_below_0.5": 1
+    },
+    "Neutral": {
+      "records": 150,
+      "median_r2": 0.5928173211500867,
+      "r2_below_0.5": 53
+    }
+  },
+  "fields": {
+    "caption": {
+      "mean_absolute_weight_share": 0.20007164045345285,
+      "mean_occurrences": 29.623333333333335,
+      "mean_top10_pct": 18.666666666666668,
+      "length_normalized_share": 0.006753853059079088
+    },
+    "statement": {
+      "mean_absolute_weight_share": 0.3337259851592914,
+      "mean_occurrences": 17.86,
+      "mean_top10_pct": 47.5,
+      "length_normalized_share": 0.01868566546244633
+    },
+    "description": {
+      "mean_absolute_weight_share": 0.46620237438725565,
+      "mean_occurrences": 69.76,
+      "mean_top10_pct": 33.83333333333333,
+      "length_normalized_share": 0.0066829468805512555
+    }
+  },
+  "statement_to_field_ratio": {
+    "caption": 2.766667456190435,
+    "description": 2.7960218443192244
+  }
+}

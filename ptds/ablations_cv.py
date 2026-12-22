@@ -37,7 +37,7 @@ def configs():
     yield "statement+description", add([f"story: {s}" for s in sta], d), B, True
 CONF = {n: (x, m, w) for n, x, m, w in configs()}
 
-# probes: words placed at the start of the description, so that they are never cut off by the 512-token limit
+# probes: words placed at the start of the description, to reduce truncation risk (see truncation_analysis.py)
 CUE = ("alarming catastrophic proves certainly hoax fraud panic collapse guaranteed always never explosive crisis devastating manipulated").split()
 NEU = ("monthly regional printed coloured listed upper lower left right average annual blue green wide narrow").split()
 def probes():
